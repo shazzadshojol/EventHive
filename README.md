@@ -7,7 +7,7 @@ EventHive is a REST API for community events and ticket bookings. Organizers man
 - Live API: https://event-hive-pearl.vercel.app
 - Public event list: https://event-hive-pearl.vercel.app/api/v1/events
 - Source code: https://github.com/shazzadshojol/EventHive
-- Interview video: **Pending upload. The unlisted YouTube link will be added before final submission.**
+- Interview video: https://www.youtube.com/watch?v=weJaG9slIbs
 
 The API base path is `/api/v1`. The root URL (`/`) has no route; use the endpoints below.
 
@@ -199,4 +199,4 @@ A booking cannot be cancelled after its event starts or twice. Successful cancel
 
 ## Interview video
 
-The unlisted YouTube link for the interview video will be added here before final submission. The video will answer two questions from the assignment's technical interview section.
+Watch the interview video: https://www.youtube.com/watch?v=weJaG9slIbs
