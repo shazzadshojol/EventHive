@@ -1,4 +1,63 @@
-# EventHive API Documentation
+# EventHive API
+
+EventHive is a REST API for community events and ticket bookings. Organizers manage events; attendees and organizers can book other organizers' events. PostgreSQL stores users, events, bookings, and seat availability.
+
+## Links
+
+- Live API: https://event-hive-pearl.vercel.app
+- Public event list: https://event-hive-pearl.vercel.app/api/v1/events
+- Source code: https://github.com/shazzadshojol/EventHive
+- Interview video: **Pending upload. The unlisted YouTube link will be added before final submission.**
+
+The API base path is `/api/v1`. The root URL (`/`) has no route; use the endpoints below.
+
+## Technology and structure
+
+- Node.js 24.x, TypeScript in strict mode, Express 5
+- PostgreSQL with the native `pg` Pool and parameterized SQL; no ORM
+- `bcrypt` with 10 salt rounds for password hashing
+- `jsonwebtoken` for access tokens
+- Feature modules under `src/modules/auth`, `src/modules/events`, and `src/modules/bookings`, each with route, controller, and service files
+- Centralized error handling through `AppError` and `globalErrorHandler`
+
+The three PostgreSQL tables are `users`, `events`, and `bookings`. Constraints enforce unique emails, valid roles and booking statuses, nonnegative prices and available seats, positive ticket and seat counts, and foreign keys. A booking's event foreign key uses `ON DELETE CASCADE` for cancelled bookings after an event is deleted.
+
+## Run locally
+
+1. Install Node.js 24.x and PostgreSQL access (for example, a Neon database).
+2. Clone the repository and install packages:
+
+   ```bash
+   git clone https://github.com/shazzadshojol/EventHive.git
+   cd EventHive
+   npm install
+   ```
+
+3. Set the variables in `.env`. `.env.example` shows the required names:
+
+   ```dotenv
+   PORT=3001
+   DATABASE_URL=<your-Neon-PostgreSQL-URL>
+   JWT_SECRET=<your-JWT-signing-secret>
+   JWT_EXPIRES_IN=7d
+   ```
+
+   `DATABASE_URL` must point to a PostgreSQL database. `JWT_SECRET` signs and verifies access tokens; `JWT_EXPIRES_IN` controls their lifetime. The server creates the required tables if they do not exist.
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Use `http://localhost:3001/api/v1` as the local API base URL. To build and run the compiled server:
+
+   ```bash
+   npm run build
+   npm start
+   ```
+
+The build creates `dist/server.js`. For the Vercel CLI deployment described in `vercel.json`, run `npm run build` before `vercel --prod` and set the same environment variables for the Production environment in Vercel.
 
 ## Authentication and response format
 
@@ -137,3 +196,7 @@ A booking cannot be cancelled after its event starts or twice. Successful cancel
 | `404` | Requested event or booking not found |
 | `409` | Duplicate email or booking already cancelled |
 | `500` | Unexpected server or database failure |
+
+## Interview video
+
+The unlisted YouTube link for the interview video will be added here before final submission. The video will answer two questions from the assignment's technical interview section.
